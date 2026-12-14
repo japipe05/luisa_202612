@@ -97,13 +97,35 @@ function media(i){
   m.preload='metadata'
   return m
 }
+let screenLock,requestingLock=false
+async function keepAwake(){
+  if(!navigator.wakeLock)return
+  if(!running||document.hidden){
+    const previous=screenLock
+    screenLock=null
+    await previous?.release().catch(()=>{})
+    return
+  }
+  if(screenLock||requestingLock)return
+  requestingLock=true
+  try{
+    const lock=await navigator.wakeLock.request('screen')
+    screenLock=lock
+    lock.onrelease=()=>{if(screenLock===lock)screenLock=null}
+    if(!running||document.hidden)await keepAwake()
+  }catch{/* El dispositivo puede denegar la solicitud por ahorro de energía. */}
+  finally{requestingLock=false}
+}
+document.addEventListener('visibilitychange',keepAwake)
 function sync(){
+  keepAwake()
   clearTimeout(timer)
   $('#play').textContent=running?'Ⅱ   Pausar exposición':'▶   Iniciar exposición'
   $('#music').setAttribute('aria-pressed',!!sound&&!paused)
-  audio.volume=video(current)?.22:.45
-  if(sound&&!paused) audio.play().catch(()=>$('#music').setAttribute('aria-pressed',false))
-  else audio.pause()
+  const volume=video(current) ? .22 : .45
+  if(audio.volume!==volume)audio.volume=volume
+  if(!sound||paused)audio.pause()
+  else if(audio.paused)audio.play().catch(()=>$('#music').setAttribute('aria-pressed',false))
   if(running&&!video(current))timer=setTimeout(()=>move(1),8500)
 }
 async function playVideo(v){
@@ -227,6 +249,7 @@ function show(index){
     }else{
       stop()
       $('#zoom img').src=m.src
+      $('#zoom p').textContent=quote.textContent
       zoom.showModal()
     }}
     if(!d){
@@ -234,7 +257,10 @@ function show(index){
       animateMemory(paper,i)
       if(video(i)){
         m.onended=()=>{if(running&&active===m)move(1)}
-        m.onpause=()=>{if(active===m&&running&&!m.ended&&m.paused)stop()}
+        // Una pausa del reproductor al cambiar de archivo no debe detener la música.
+        m.onplaying=()=>{
+          if(active===m&&sound&&!paused&&audio.paused)audio.play().catch(()=>{})
+        }
       }
       if(!reduced&&window.VanillaTilt&&matchMedia('(pointer:fine)').matches)
         VanillaTilt.init(paper,{max:5,perspective:1200,gyroscope:false})

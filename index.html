@@ -371,12 +371,31 @@
   .expanded header { top: max(8px,env(safe-area-inset-top)) }
   .expanded .controls { bottom: max(8px,env(safe-area-inset-bottom)); right: 50%; transform: translateX(50%); white-space: nowrap }
   .expanded header strong,.expanded #gallery,.expanded h1,.expanded #count,
-  .expanded blockquote,.expanded .side { display:none }
+  .expanded .side { display:none }
   .expanded main,.expanded #stage,.expanded .paper { margin:0; padding:0; max-width:none; background:transparent }
   .expanded .card:not(.side) .paper>* {
-    width:100vw; height:100dvh; max-height:none; max-width:none; object-fit:contain
+    width:100cqw; height:100cqh; max-height:none; max-width:none; object-fit:contain
   }
-  .expanded .controls { opacity:.35 }
+  .expanded #stage { flex:1 1 0; min-height:0 }
+  .expanded blockquote, #zoom p {
+    color:#fff4e8;
+    text-align:center;
+    font:italic clamp(16px,2.6dvh,30px)/1.22 Georgia;
+    max-width:920px;
+    min-height:0;
+    margin:0 auto;
+    padding:10px 4vw;
+    text-wrap:balance
+  }
+  .expanded blockquote { margin-bottom:calc(60px + env(safe-area-inset-bottom)) }
+  #zoom[open] { display:flex; flex-direction:column; height:100dvh }
+  #zoom img { flex:1; min-height:0; height:auto }
+  @media(orientation:landscape) and (max-height:540px) {
+    .expanded main { flex-direction:row; align-items:center }
+    .expanded #stage { height:100% }
+    .expanded blockquote { width:42%; margin:0; padding:0 12px; font-size:16px }
+    .expanded .controls { right:8px; transform:none }
+  }
   .expanded .controls:is(:hover,:focus-within) { opacity:1 }
   @media(prefers-reduced-motion:reduce) {
     * {
@@ -421,7 +440,7 @@
       class="circle" aria-label="Cerrar">✕</button></nav>
   <div id="tiles"></div>
 </dialog>
-<dialog id="zoom"><button class="circle" aria-label="Cerrar">✕</button><img alt="Foto ampliada"></dialog>
+<dialog id="zoom"><button class="circle" aria-label="Cerrar">✕</button><img alt="Foto ampliada"><p></p></dialog>
 <audio loop src="audio/Simple Plan - Perfect (Official Video) [HD].mp3"></audio>
 <script src="tilt.min.js"></script>
 <script src="album.js"></script>
