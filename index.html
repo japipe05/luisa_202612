@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Luisa Viviana Granada Pulido · Momentos</title>
+<style>
+  * {
+    box-sizing: border-box
+  }
+
+  body {
+    margin: 0;
+    color: #58222e;
+    background: radial-gradient(ellipse at 50% 48%, #f3cfbe80, transparent 65%), #fcf6ed;
+    font: 15px Arial, sans-serif;
+    min-height: 100svh
+  }
+
+  button {
+    cursor: pointer;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: .3s
+  }
+
+  button:hover {
+    color: #c44954
+  }
+
+  svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round
+  }
+
+  header,
+  nav,
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 12px
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    height: 100svh
+  }
+
+  header {
+    padding: 10px 4%;
+    justify-content: space-between
+  }
+
+  header strong {
+    font: italic 23px Georgia;
+    display: flex;
+    align-items: center;
+    gap: 10px
+  }
+
+  header strong svg {
+    width: 31px;
+    height: 31px;
+    color: #ac3948
+  }
+
+  .circle,
+  .pill {
+    border: 1px solid #72233336;
+    border-radius: 40px;
+    height: 44px;
+    min-width: 44px
+  }
+
+  .pill {
+    padding: 0 21px;
+    font-weight: 600;
+    font-size: 14px
+  }
+
+  main {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    padding-bottom: 14px;
+    overflow: hidden
+  }
+
+  h1 {
+    font: normal min(6vw, 6.5vh, 96px)/1.06 Georgia;
+    letter-spacing: -.045em;
+    margin: 0 0 10px
+  }
+
+  @media(max-width:700px) {
+    h1 {
+      font-size: min(10vw, 46px)
+    }
+
+    h1 span {
+      display: block
+    }
+  }
+
+  #stage { overflow: clip }
+
+  i {
+    color: #a43243
+  }
+
+  #count {
+    font: bold 11px Arial;
+    letter-spacing: 3px;
+    text-transform: uppercase
+  }
+
+  #stage {
+    flex: 1 0 250px;
+    container-type: size;
+    position: relative;
+    perspective: 1400px;
+    width: 100%;
+    margin: 4px auto;
+    max-width: 1550px;
+    touch-action: pan-y
+  }
+
+  .card {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
+    transition: transform .85s cubic-bezier(.22, .8, .27, 1), opacity .55s;
+    transform: translateX(var(--x)) translateZ(var(--z)) rotate(var(--r)) rotateY(var(--y))
+  }
+
+  .paper {
+    background: white;
+    padding: 10px 10px 26px;
+    box-shadow: 0 15px 36px #4d211f30, 0 1px 5px #51251c20;
+    border-radius: 3px;
+    cursor: pointer
+  }
+
+  .paper>* {
+    display: block;
+    height: clamp(195px, 41vh, 560px);
+    max-width: 55vw;
+    object-fit: contain
+  }
+
+  .card:not(.side) .paper>* {
+    height: auto;
+    width: auto;
+    max-height: calc(100cqh - 64px);
+    max-width: 72vw
+  }
+
+  .side .paper>* {
+    max-height: 69cqh;
+    width: min(32vw, 45vh);
+    object-fit: cover
+  }
+
+  .side .paper>* {
+    pointer-events: none
+  }
+
+  .side {
+    filter: saturate(.75) brightness(.9)
+  }
+
+  .controls {
+    justify-content: center
+  }
+
+  #play {
+    background: #942e40;
+    color: white;
+    min-width: 208px;
+    height: 50px;
+    box-shadow: 0 6px 16px #92203725
+  }
+
+  #play:hover {
+    background: #742033;
+    transform: translateY(-2px)
+  }
+
+  blockquote {
+    font: italic clamp(20px, 3.1vh, 34px)/1.24 Georgia;
+    max-width: 900px;
+    padding: 0 20px;
+    margin: 0 auto 12px;
+    min-height: 2.48em;
+    text-wrap: balance
+  }
+
+  dialog {
+    border: none;
+    border-radius: 16px;
+    background: #fcf6ed;
+    color: inherit;
+    width: min(960px, 94%);
+    padding: 20px
+  }
+
+  dialog::backdrop {
+    background: #331822bd;
+    backdrop-filter: blur(8px)
+  }
+
+  dialog nav {
+    position: sticky;
+    top: -20px;
+    background: inherit;
+    padding: 10px 0;
+    z-index: 1
+  }
+
+  dialog nav button:last-child {
+    margin-left: auto
+  }
+
+  [aria-pressed=true] {
+    background: #922e40;
+    color: white
+  }
+
+  #tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 10px
+  }
+
+  #tiles button {
+    position: relative;
+    padding: 0
+  }
+
+  #tiles img,
+  #tiles video {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 6px
+  }
+
+  #tiles span {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    background: #32101bad;
+    color: white;
+    border-radius: 14px;
+    padding: 4px 9px;
+    font-size: 12px
+  }
+
+  #zoom {
+    padding: 0;
+    background: transparent;
+    overflow: visible;
+    width: fit-content
+  }
+
+  #zoom img {
+    display: block;
+    max-width: 92vw;
+    max-height: 86vh
+  }
+
+  #zoom button {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    background: white
+  }
+
+  @media(max-width:700px) {
+    header {
+      padding: 14px 3%
+    }
+
+    header strong {
+      font-size: 18px
+    }
+
+    nav {
+      gap: 5px
+    }
+
+    header .pill {
+      padding: 0 10px
+    }
+
+    header .pill span {
+      display: none
+    }
+
+    .paper {
+      padding: 6px 6px 16px
+    }
+
+    .paper>* {
+      max-width: 76vw;
+      height: auto;
+      max-height: 42svh
+    }
+
+    .side .paper>* {
+      height: 29svh;
+      width: 50vw
+    }
+
+    .card:not(.side) .paper>* {
+      max-height: calc(100cqh - 42px);
+      max-width: 91vw
+    }
+
+    blockquote {
+      min-height: 4.96em;
+      margin-bottom: 10px
+    }
+
+    .controls {
+      gap: 7px
+    }
+
+    dialog .pill {
+      padding: 0 10px
+    }
+  }
+
+  @media(prefers-reduced-motion:reduce) {
+    * {
+      transition: none !important
+    }
+  }
+</style>
+<header><strong><svg viewBox="0 0 32 32">
+      <path d="M16 28C-10 10 9 -2 16 11C24 -4 42 10 14 29" />
+    </svg>Momentos</strong>
+  <nav><button class="pill" id="gallery" aria-label="Galería"><svg viewBox="0 0 24 24">
+        <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+      </svg>Galería</button>
+    <button id="music" class="circle" title="Perfect · Simple Plan" aria-label="Música de fondo"><svg
+        viewBox="0 0 24 24">
+        <path d="M9 18V6l12-3v12M9 10l12-3" />
+        <ellipse cx="6" cy="18" rx="3" ry="2.5" />
+        <ellipse cx="18" cy="15" rx="3" ry="2.5" />
+      </svg></button>
+    <button class="circle" id="full" aria-label="Pantalla completa"><svg viewBox="0 0 24 24">
+        <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
+      </svg></button>
+  </nav>
+</header>
+<main>
+  <h1>Para <i>Luisa Viviana <span>Granada Pulido</span></i></h1>
+  <div id="count"></div>
+  <div id="stage"></div>
+  <blockquote aria-live="polite"></blockquote>
+  <div class="controls">
+    <button class="circle" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24">
+        <path d="M20 12H4l7-7M4 12l7 7" />
+      </svg></button>
+    <button id="play" class="pill"></button>
+    <button class="circle" id="next" aria-label="Siguiente"><svg viewBox="0 0 24 24">
+        <path d="M4 12h16l-7-7m7 7-7 7" />
+      </svg></button>
+  </div>
+</main>
+<dialog id="album">
+  <nav><button class="pill">Todo</button><button class="pill">Fotos</button><button class="pill">Videos</button><button
+      class="circle" aria-label="Cerrar">✕</button></nav>
+  <div id="tiles"></div>
+</dialog>
+<dialog id="zoom"><button class="circle" aria-label="Cerrar">✕</button><img alt="Foto ampliada"></dialog>
+<audio loop src="audio/Simple Plan - Perfect (Official Video) [HD].mp3"></audio>
+<script src="tilt.min.js"></script>
+<script src="album.js"></script>
+
+</html>
