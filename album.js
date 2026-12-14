@@ -212,6 +212,24 @@ function animateMemory(paper,i){
   },{duration:video(i)?2600:7200,easing:'ease-in-out'})
 }
 
+const frameColors=[
+  ['#512334','#ffd9ab'],['#fff3dd','#ad7439'],['#193e3a','#edcf91'],
+  ['#f5d6d6','#973d55'],['#172339','#eac788'],['#493150','#ffdacc'],
+  ['#39251e','#ffcd88']
+]
+function frameMemory(paper,i){
+  const [base,trim]=frameColors[i%frameColors.length]
+  paper.style.setProperty('--base',base)
+  paper.style.setProperty('--trim',trim)
+  paper.dataset.frame=['classic','pearls','corners','ribbon','film','gilt'][i%6]
+  const media=paper.firstChild
+  function fit(){
+    const ratio=video(i)?media.videoWidth/media.videoHeight:media.naturalWidth/media.naturalHeight
+    if(ratio>0)paper.style.setProperty('--ratio',ratio)
+  }
+  media.addEventListener(video(i)?'loadedmetadata':'load',fit,{once:true})
+  fit()
+}
 function show(index){
   active?.pause?.()
   current=(index+files.length)%files.length
@@ -233,6 +251,7 @@ function show(index){
       c.dataset.i=i
       c.innerHTML='<div class="paper"></div>'
       c.firstChild.append(media(i))
+      frameMemory(c.firstChild,i)
       stage.append(c)
       if(!reduced)c.animate([{opacity:0},{opacity:1}],600)
     }

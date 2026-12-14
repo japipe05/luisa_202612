@@ -373,8 +373,48 @@
   .expanded header strong,.expanded #gallery,.expanded h1,.expanded #count,
   .expanded .side { display:none }
   .expanded main,.expanded #stage,.expanded .paper { margin:0; padding:0; max-width:none; background:transparent }
+  .card:not(.side) .paper {
+    --rim:clamp(8px,1.65vmin,15px);
+    position:relative;
+    padding:var(--rim);
+    background:var(--base);
+    box-shadow:inset 0 0 0 1px var(--trim),0 10px 26px #30152340
+  }
+  .card:not(.side) .paper::before {
+    content:"";
+    position:absolute;
+    inset:3px;
+    border:1px solid var(--trim);
+    pointer-events:none
+  }
+  .card:not(.side) .paper[data-frame="pearls"]::before {
+    border:3px dotted var(--trim);
+    border-radius:5px
+  }
+  .card:not(.side) .paper[data-frame="corners"]::before {
+    border:3px double var(--trim);
+    clip-path:polygon(0 0,15% 0,15% 15%,85% 15%,85% 0,100% 0,100% 100%,85% 100%,85% 85%,15% 85%,15% 100%,0 100%)
+  }
+  .card:not(.side) .paper[data-frame="ribbon"] {
+    background:repeating-linear-gradient(45deg,var(--base) 0 6px,var(--trim) 6px 8px,var(--base) 8px 12px)
+  }
+  .card:not(.side) .paper[data-frame="film"]::before {
+    border:0;
+    background:repeating-linear-gradient(90deg,var(--trim) 0 7px,transparent 7px 13px) top/100% 4px no-repeat,
+      repeating-linear-gradient(90deg,var(--trim) 0 7px,transparent 7px 13px) bottom/100% 4px no-repeat
+  }
+  .card:not(.side) .paper[data-frame="gilt"] {
+    background:linear-gradient(125deg,var(--trim),var(--base) 22%,var(--trim) 48%,#fff7df 52%,var(--base) 78%,var(--trim))
+  }
+  .card:not(.side) .paper[data-frame="gilt"]::before {border:3px double var(--base)}
+  .card:not(.side) .paper>* { max-height:calc(100cqh - 2 * var(--rim) - 14px) }
   .expanded .card:not(.side) .paper>* {
-    width:100cqw; height:100cqh; max-height:none; max-width:none; object-fit:contain
+    --space:calc(2 * var(--rim) + 10px);
+    width:min(calc(100cqw - var(--space)),calc((100cqh - var(--space)) * var(--ratio,1)));
+    height:min(calc(100cqh - var(--space)),calc((100cqw - var(--space)) / var(--ratio,1)));
+    max-height:calc(100cqh - var(--space));
+    max-width:none;
+    object-fit:contain
   }
   .expanded #stage { flex:1 1 0; min-height:0 }
   .expanded blockquote, #zoom p {
