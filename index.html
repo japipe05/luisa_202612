@@ -1,7 +1,11 @@
 <!doctype html>
 <html lang="es">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="10 Meses">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
 <title>Para Luisa Viviana Granada Pulido · 10 Meses</title>
 <style>
   * {
@@ -499,6 +503,41 @@
   #zoom p.dedication { margin-bottom:12px }
   @media(orientation:landscape) and (max-height:540px) {
     body.expanded blockquote.dedication {width:42%;margin:0 8px;font-size:clamp(13px,3.7vh,16px)}
+  }
+  @media(max-width:950px), (pointer:coarse) {
+    body {
+      height:100dvh;
+      padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
+    }
+    body.expanded {
+      position:fixed;
+      inset:0;
+      min-height:0;
+      padding-bottom:0;
+      background:radial-gradient(ellipse at center,#472631,#100d0e 85%)
+    }
+    .expanded main { min-height:0; flex:1 1 0 }
+    .expanded header { right:calc(6px + env(safe-area-inset-right)) }
+    .expanded #full {color:white}
+    .expanded .card:not(.side) .paper { --rim:5px }
+    .expanded .card:not(.side) .paper>* { --space:12px }
+    .expanded #stage { max-width:100% }
+    .expanded .controls { gap:4px }
+    .expanded #play {min-width:0;padding:0 10px;font-size:13px}
+    body.expanded blockquote.dedication {font-size:clamp(15px,2.5dvh,21px)}
+  }
+  @media(orientation:landscape) and (max-height:540px) {
+    body.expanded main { display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,34%,345px);grid-template-rows:100% }
+    body.expanded #stage { min-width:0 }
+    body.expanded blockquote.dedication {
+      width:calc(100% - 16px);
+      margin:0 8px;
+      padding:10px;
+      font-size:clamp(12px,3.8dvh,17px)
+    }
+    .expanded .controls {right:calc(6px + env(safe-area-inset-right))}
+    .expanded .controls button, .expanded header button {height:36px;min-width:36px}
+    .expanded #play {height:36px;font-size:12px;padding:0 7px}
   }
   @media(prefers-reduced-motion:reduce) {
     * {

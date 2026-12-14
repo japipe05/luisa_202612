@@ -1,0 +1,10 @@
+{
+  "name": "Para Luisa Viviana Granada Pulido",
+  "short_name": "10 Meses",
+  "start_url": "./?presentar=1",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#100d0e",
+  "theme_color": "#100d0e",
+  "lang": "es"
+}

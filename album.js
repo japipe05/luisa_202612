@@ -350,4 +350,6 @@ stage.ontouchend=e=>{
   const delta=start-e.changedTouches[0].clientX
   if(Math.abs(delta)>60&&e.target.tagName!=='VIDEO')move(Math.sign(delta))
 }
+if(navigator.standalone || matchMedia('(display-mode: standalone)').matches ||
+   new URLSearchParams(location.search).get('presentar')==='1')expand(true)
 show(0)
