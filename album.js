@@ -49,15 +49,46 @@ const phrases = [
 "No necesito que renuncies a tus sueños para estar conmigo. Quiero estar a tu lado mientras los cumples",
 "Te elegiría en esta vida y en todas las vidas que pudieran existir",
 "Me enamoré de tu inteligencia, de tu imaginación y de esa maravillosa forma que tienes de ser diferente",
-"Quizás tardé demasiado en decirlo, pero mi corazón siempre supo que eras tú"
+"Quizás tardé demasiado en decirlo, pero mi corazón siempre supo que eras tú",
+"No sé qué me deparará el futuro, pero si tengo la fortuna de compartirlo contigo, sé que será maravilloso",
+"No busco una historia de amor perfecta, solo una historia en la que tú y yo nunca dejemos de elegirnos",
+"De todas las cosas hermosas que he descubierto en este mundo, ninguna se compara con la fortuna de haberte conocido",
+"Quiero estar contigo cuando la vida sea extraordinaria, pero también cuando no tenga nada extraordinario que ofrecer",
+"No te prometo una vida sin dificultades, pero sí un corazón que desee permanecer a tu lado",
+"Si pudiera guardar un instante para toda la eternidad, sería aquel en el que nuestras miradas se encuentran y el mundo parece detenerse",
+"Hay algo en tu sonrisa que hace que hasta el invierno más frío parezca primavera",
+"Si cada pensamiento que tengo de ti se convirtiera en una flor, podría regalarte un jardín infinito",
+"Ni la distancia de los océanos ni el paso de los años podrían borrar lo que has despertado en mi corazón",
+"Me gustaría envejecer contigo y descubrir que, después de tantos años, todavía encuentro nuevas razones para enamorarme de ti",
+"Nunca quisiera ser la razón por la que abandones tus sueños, sino la persona con quien puedas celebrarlos",
+"Admiro tanto a la mujer que eres como a la mujer en la que sueñas convertirte",
+"No quiero ser dueño de tu corazón, quiero merecer un lugar en él",
+"Antes de conocerte, tenía muchos planes para mi vida. Ahora tengo la ilusión de compartirlos contigo",
+"Podría escuchar tus pensamientos, tus historias y tus sueños durante horas, y aun así desearía que el día fuera un poco más largo",
+"Hay sentimientos que ni el más talentoso de los poetas podría describir, y eso es precisamente lo que me sucede cuando intento explicar cuánto te amo",
+"Si pudiera regresar al día en que te conocí, no cambiaría nada, excepto haber tenido el valor de decirte antes lo que sentía",
+"Me resulta curioso que, entre tantas voces en el mundo, sea la tuya la que mi corazón siempre desea escuchar",
+"Cuando la noche guarda silencio, mis pensamientos encuentran la manera de regresar a ti",
+"No necesito grandes declaraciones de amor; me basta con la ternura de tu mirada y la delicadeza con la que sostienes mi mano",
+"Qué privilegio tan maravilloso es coincidir contigo en este mundo, en este siglo y en esta pequeña parte de la eternidad",
+"Si la vida fuera un libro, subrayaría cada página en la que apareces, para volver a leerla cuando te extrañe",
+"Me enamoré de ti sin darme cuenta, como quien contempla el amanecer y descubre que, poco a poco, todo se ha llenado de luz",
+"Deseo que jamás dudes de lo extraordinaria que eres, incluso en aquellos días en los que te resulte difícil reconocerlo",
+"Si algún día mis palabras no fueran suficientes para expresarte mi amor, espero que cada uno de mis actos te recuerde lo mucho que significas para mí"
 ]
+const phraseIcons = {
+  1:'🛤️',2:'💘',3:'🌎',4:'🏡',5:'🌟',6:'🌈',7:'💫',
+  8:'🌅',9:'🤝',10:'♾️',11:'💡',12:'💓',13:'🔮',14:'💞',
+  15:'🌍',16:'☀️',17:'🫶',18:'⏳',19:'😊',20:'💐',21:'🌊',
+  22:'💑',23:'🎉',24:'👑',25:'🗝️',26:'💝',27:'💬',28:'🖋️',
+  29:'❤️',30:'🍃',31:'🌙',32:'💌',33:'🌷',34:'✨',35:'🦋',36:'🕊️',37:'💖'
+}
 const $ = s=>document.querySelector(s)
 const stage=$('#stage'), audio=$('audio'), album=$('#album'), zoom=$('#zoom')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const video=i=>files[i].endsWith('.mp4')
 const number=i=>String(i+1).padStart(2,'0')
 let current=0,running=false,sound=null,timer,active,paused=false
-audio.volume=.45
 function media(i){
   const m=document.createElement(video(i)?'video':'img')
   m.src=files[i]+(video(i)?'#t=0.1':'')
@@ -70,13 +101,20 @@ function sync(){
   clearTimeout(timer)
   $('#play').textContent=running?'Ⅱ   Pausar exposición':'▶   Iniciar exposición'
   $('#music').setAttribute('aria-pressed',!!sound&&!paused)
-  if(sound&&!paused&&!video(current)) audio.play().catch(()=>$('#music').setAttribute('aria-pressed',false))
+  audio.volume=video(current)?.22:.45
+  if(sound&&!paused) audio.play().catch(()=>$('#music').setAttribute('aria-pressed',false))
   else audio.pause()
-  if(!running)return
-  if(video(current)){
-    const v=active
-    v.play().catch(()=>{if(active===v&&running) stop()})
-  }else timer=setTimeout(()=>move(1),8500)
+  if(running&&!video(current))timer=setTimeout(()=>move(1),8500)
+}
+async function playVideo(v){
+  v.muted=false
+  try{await v.play()}catch(error){
+    if(active!==v||error.name==='AbortError')return
+    v.muted=true
+    try{await v.play()}catch{
+      if(active===v)stop()
+    }
+  }
 }
 function stop(){
   running=false
@@ -157,7 +195,9 @@ function show(index){
   current=(index+files.length)%files.length
   $('#count').textContent=(video(current)?'Video':'Foto')+'   '+number(current)+' / '+files.length
   const quote=$('blockquote')
-  quote.textContent='«'+phrases[current%phrases.length]+'».'
+  quote.hidden=!phrases[current]
+  const icon=phraseIcons[current+1]
+  quote.textContent=quote.hidden?'':(icon?icon+' ':'')+'«'+phrases[current]+'».'
   if(!reduced)quote.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1}],650)
   for(const c of [...stage.children]){
     c.firstChild.vanillaTilt?.destroy()
@@ -179,8 +219,12 @@ function show(index){
     c.className=d?'card side':'card'
     const shift=innerWidth<701?41:Math.min(27,innerHeight/innerWidth*49)
     c.style.cssText='--x:'+d*shift+'vw;--z:'+(-Math.abs(d)*220)+'px;--r:'+d*6+'deg;--y:'+(-d*10)+'deg;z-index:'+(3-Math.abs(d))
-    m.controls=!d
-    paper.onclick=()=>{if(d)show(i);else if(!video(i)){
+    m.controls=false
+    paper.onclick=()=>{if(d)show(i);else if(video(i)){
+      if(m.muted)m.muted=false
+      else if(!m.paused)stop()
+      else {paused=false;sync();playVideo(m)}
+    }else{
       stop()
       $('#zoom img').src=m.src
       zoom.showModal()
@@ -196,6 +240,11 @@ function show(index){
         VanillaTilt.init(paper,{max:5,perspective:1200,gyroscope:false})
     }else if(video(i)&&m.currentTime>0.2)m.currentTime=0
   }
+  if(video(current)){
+    sound??=true
+    paused=false
+    playVideo(active)
+  }
   sync()
 }
 function move(d){show(current+d)}
@@ -207,10 +256,23 @@ $('#play').onclick=()=>{
   paused=false
   sound??=true
   sync()
+  if(video(current))playVideo(active)
 }
 $('#music').onclick=()=>{sound=paused||!sound;paused=false;sync()}
-$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
-if(!document.fullscreenEnabled)$('#full').hidden=true
+function expand(on){
+  document.body.classList.toggle('expanded',on)
+  $('#full').setAttribute('aria-label',on?'Salir de pantalla completa':'Pantalla completa')
+  $('#full').setAttribute('aria-pressed',on)
+}
+$('#full').onclick=async()=>{
+  const on=!document.body.classList.contains('expanded')
+  expand(on)
+  if(!on&&document.fullscreenElement)await document.exitFullscreen()
+  if(on&&document.fullscreenEnabled){
+    try{await document.documentElement.requestFullscreen()}catch{/* Mantener la vista ampliada */}
+  }
+}
+document.onfullscreenchange=()=>expand(!!document.fullscreenElement)
 function filter(mode){
   const tiles=$('#tiles')
   tiles.replaceChildren()
@@ -229,6 +291,7 @@ album.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>i===3?album.cl
 $('#zoom button').onclick=()=>zoom.close()
 document.onkeydown=e=>{
   if(album.open||zoom.open||e.target.tagName==='VIDEO')return
+  if(e.key==='Escape')expand(false)
   if(e.key==='ArrowLeft')move(-1)
   if(e.key==='ArrowRight')move(1)
 }

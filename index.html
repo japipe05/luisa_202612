@@ -2,7 +2,7 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Para Luisa Viviana Granada Pulido · Momentos</title>
+<title>Para Luisa Viviana Granada Pulido · 10 Meses</title>
 <style>
   * {
     box-sizing: border-box
@@ -114,7 +114,9 @@
     }
   }
 
-  #stage { overflow: clip }
+  #stage {
+    overflow: clip
+  }
 
   i {
     color: #a43243
@@ -172,7 +174,7 @@
   .side .paper>* {
     max-height: 69cqh;
     width: min(32vw, 45vh);
-    object-fit: cover
+    object-fit: contain
   }
 
   .side .paper>* {
@@ -255,7 +257,7 @@
   #tiles video {
     width: 100%;
     aspect-ratio: 1;
-    object-fit: cover;
+    object-fit: contain;
     border-radius: 6px
   }
 
@@ -274,13 +276,18 @@
     padding: 0;
     background: transparent;
     overflow: visible;
-    width: fit-content
+    width: 100vw;
+    max-width: none;
+    max-height: none;
+    background: #100d0e
   }
 
   #zoom img {
     display: block;
-    max-width: 92vw;
-    max-height: 86vh
+    width: 100%;
+    height: 100dvh;
+    object-fit: contain;
+    touch-action: pinch-zoom
   }
 
   #zoom button {
@@ -291,8 +298,13 @@
   }
 
   @media(max-width:700px) {
+    body { height: 100dvh }
+    #stage { flex-basis: 160px }
+    .side { visibility: hidden }
+    h1 { font-size: min(9vw,5.4svh) }
+    #play { min-width: 0; padding: 0 12px }
     header {
-      padding: 14px 3%
+      padding: 6px 3%
     }
 
     header strong {
@@ -327,12 +339,14 @@
     }
 
     .card:not(.side) .paper>* {
-      max-height: calc(100cqh - 42px);
-      max-width: 91vw
+      max-height: calc(100cqh - 30px);
+      max-width: 95vw
     }
 
     blockquote {
-      min-height: 4.96em;
+      font-size: clamp(16px,2.6svh,21px);
+      padding: 0 10px;
+      min-height: 0;
       margin-bottom: 10px
     }
 
@@ -345,6 +359,25 @@
     }
   }
 
+  .expanded { height: 100dvh; background: #100d0e; color: white }
+  .expanded header, .expanded .controls {
+    position: fixed;
+    z-index: 8;
+    right: 8px;
+    background: #21191bd9;
+    border-radius: 40px;
+    padding: 0
+  }
+  .expanded header { top: max(8px,env(safe-area-inset-top)) }
+  .expanded .controls { bottom: max(8px,env(safe-area-inset-bottom)); right: 50%; transform: translateX(50%); white-space: nowrap }
+  .expanded header strong,.expanded #gallery,.expanded h1,.expanded #count,
+  .expanded blockquote,.expanded .side { display:none }
+  .expanded main,.expanded #stage,.expanded .paper { margin:0; padding:0; max-width:none; background:transparent }
+  .expanded .card:not(.side) .paper>* {
+    width:100vw; height:100dvh; max-height:none; max-width:none; object-fit:contain
+  }
+  .expanded .controls { opacity:.35 }
+  .expanded .controls:is(:hover,:focus-within) { opacity:1 }
   @media(prefers-reduced-motion:reduce) {
     * {
       transition: none !important
@@ -353,7 +386,7 @@
 </style>
 <header><strong><svg viewBox="0 0 32 32">
       <path d="M16 28C-10 10 9 -2 16 11C24 -4 42 10 14 29" />
-    </svg>Momentos</strong>
+    </svg>10 Meses</strong>
   <nav><button class="pill" id="gallery" aria-label="Galería"><svg viewBox="0 0 24 24">
         <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
       </svg>Galería</button>
