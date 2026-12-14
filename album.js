@@ -235,6 +235,10 @@ function show(index){
   current=(index+files.length)%files.length
   $('#count').textContent=(video(current)?'Video':'Foto')+'   '+number(current)+' / '+files.length
   const quote=$('blockquote')
+  const [base,trim]=frameColors[current%frameColors.length]
+  document.body.style.setProperty('--letter-accent',current%7===1||current%7===3?trim:base)
+  document.body.style.setProperty('--letter-gold',current%7===1||current%7===3?base:trim)
+  document.body.dataset.letter=['heart','lace','petals','love'][current%4]
   quote.hidden=!phrases[current]
   const icon=phraseIcons[current+1]
   quote.textContent=quote.hidden?'':(icon?icon+' ':'')+'«'+phrases[current]+'».'
